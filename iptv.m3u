@@ -1,0 +1,9 @@
+#EXTM3U
+#EXTINF:-1,AXN Black
+http://50.7.120.34:8080/AXN_BLACK/index.m3u8
+#EXTINF:-1,RTP 1
+http://50.7.120.34:8080/RTP_1/index.m3u8
+#EXTINF:-1,RTP 2
+http://50.7.120.34:8080/RTP_2/index.m3u8
+#EXTINF:-1,RTP 3
+http://50.7.120.34:8080/RTP_3/index.m3u8
