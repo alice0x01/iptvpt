@@ -13,3 +13,9 @@ http://50.7.120.34:8080/SIC/index.m3u8
 http://50.7.120.34:8080/TVI/index.m3u8
 #EXTINF:-1,CANAL 11
 http://50.7.120.34:8080/CANAL_11/index.m3u8
+#EXTINF:-1,Discovery
+http://50.7.120.34:8080/DISCOVERY/index.m3u8
+#EXTINF:-1,Sport TV Mais
+http://50.7.120.34:8080/SPORT_TV_MAIS/index.m3u8
+#EXTINF:-1,TVI Reality
+http://50.7.120.34:8080/TVI_REALITY/index.m3u8

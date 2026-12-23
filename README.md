@@ -1,6 +1,6 @@
 # iptvpt
 
-Lista IPTV em formato M3U com sete canais e streams HLS.
+Lista IPTV em formato M3U com dez canais e streams HLS.
 
 ## Como usar a playlist
 
