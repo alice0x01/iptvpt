@@ -1,0 +1,23 @@
+#EXTM3U
+# Canais ONLINE nesta execucao da varredura (HTTP 200 + HLS valido)
+# Servidor: http://50.7.120.34:8080
+#EXTINF:-1,AXN Black
+http://50.7.120.34:8080/AXN_BLACK/index.m3u8
+#EXTINF:-1,Canal 11
+http://50.7.120.34:8080/CANAL_11/index.m3u8
+#EXTINF:-1,RTP 1
+http://50.7.120.34:8080/RTP_1/index.m3u8
+#EXTINF:-1,RTP 2
+http://50.7.120.34:8080/RTP_2/index.m3u8
+#EXTINF:-1,RTP 3
+http://50.7.120.34:8080/RTP_3/index.m3u8
+#EXTINF:-1,SIC
+http://50.7.120.34:8080/SIC/index.m3u8
+#EXTINF:-1,Sporting TV
+http://50.7.120.34:8080/SPORTING_TV/index.m3u8
+#EXTINF:-1,Sport TV Mais
+http://50.7.120.34:8080/SPORT_TV_MAIS/index.m3u8
+#EXTINF:-1,TVI
+http://50.7.120.34:8080/TVI/index.m3u8
+#EXTINF:-1,TVI Reality
+http://50.7.120.34:8080/TVI_REALITY/index.m3u8
