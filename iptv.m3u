@@ -32,3 +32,7 @@ http://50.7.120.34:8080/SPORTING_TV/index.m3u8
 http://50.7.120.34:8080/TVI_FICCAO/index.m3u8
 #EXTINF:-1,Discovery (intermitente)
 http://50.7.120.34:8080/DISCOVERY/index.m3u8
+#EXTINF:-1,Panda Biggs (intermitente)
+http://50.7.120.34:8080/PANDA_BIGGS/index.m3u8
+#EXTINF:-1,Porto Canal (intermitente)
+http://50.7.120.34:8080/PORTO_CANAL/index.m3u8

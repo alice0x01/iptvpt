@@ -1,0 +1,71 @@
+name: Varredura profunda (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      waves:
+        description: "Numero de ondas (re-testes para apanhar intermitentes)"
+        default: "4"
+        required: false
+      concurrency:
+        description: "Requisicoes em paralelo"
+        default: "80"
+        required: false
+      delay:
+        description: "Intervalo entre ondas (segundos)"
+        default: "10"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: varredura-iptv
+  cancel-in-progress: false
+
+jobs:
+  deep-scan:
+    name: Varredura profunda
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Executar varredura profunda (varias ondas)
+        env:
+          WAVES: ${{ github.event.inputs.waves || '4' }}
+          CONC: ${{ github.event.inputs.concurrency || '80' }}
+          DELAY: ${{ github.event.inputs.delay || '10' }}
+        run: |
+          chmod +x ci_scan.sh
+          bash ci_scan.sh "http://50.7.120.34:8080" "$CONC" "$DELAY" "$WAVES"
+
+      - name: Gerar playlist online (iptv_online.m3u)
+        run: python3 gerar_m3u_online.py
+
+      - name: Upload artefactos (resultados)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-deep-scan-${{ github.run_number }}
+          path: |
+            canais_online.txt
+            iptv_online.m3u
+            resultados_ci_bruto.txt
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Commit e push dos resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add canais_online.txt iptv_online.m3u
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes nos canais online."
+          else
+            git commit -m "ci: varredura profunda - atualiza canais online ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

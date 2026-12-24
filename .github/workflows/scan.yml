@@ -1,0 +1,69 @@
+name: Varredura de canais IPTV
+
+on:
+  schedule:
+    # A cada 6 horas (UTC)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      waves:
+        description: "Numero de ondas (re-testa para apanhar intermitentes)"
+        default: "1"
+        required: false
+      concurrency:
+        description: "Requisicoes em paralelo"
+        default: "100"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: varredura-iptv
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: Varredura periodica
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Executar varredura
+        env:
+          WAVES: ${{ github.event.inputs.waves || '1' }}
+          CONC: ${{ github.event.inputs.concurrency || '100' }}
+        run: |
+          chmod +x ci_scan.sh
+          bash ci_scan.sh "http://50.7.120.34:8080" "$CONC" 0 "$WAVES"
+
+      - name: Gerar playlist online (iptv_online.m3u)
+        run: python3 gerar_m3u_online.py
+
+      - name: Upload artefactos (resultados)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-scan-${{ github.run_number }}
+          path: |
+            canais_online.txt
+            iptv_online.m3u
+            resultados_ci_bruto.txt
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit e push dos resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add canais_online.txt iptv_online.m3u
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes nos canais online."
+          else
+            git commit -m "ci: atualiza canais online ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

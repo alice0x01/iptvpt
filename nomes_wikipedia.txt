@@ -1,0 +1,314 @@
+# Nomes de canais extraidos da Wikipedia pt:
+# https://pt.wikipedia.org/wiki/Lista_de_canais_de_televisão_de_Portugal
+# Um nome por linha.
+
+# --- Televisao em aberto ---
+RTP 1
+RTP 2
+RTP Noticias
+RTP Memoria
+RTP Africa
+RTP Acores
+RTP Madeira
+ARTV
+
+# --- Assinatura: generalistas ---
+RecordTV Europa
+Globo Now
+CMTV
+V+
+Porto Canal
+Conta La
+Television de Galicia
+TVE Internacional
+Telesur
+M6
+TV5Monde
+RAI 1
+Canal Sur Andalucia
+Cubavision Internacional
+Eurochannel
+Sony Entertainment Television Asia
+NHK World-Japan
+CCTV 4
+CCTV 9
+Deutsche Welle
+BVN
+RTR Planeta
+TVR International
+BNT Sat
+Phoenix CNE
+Vesti
+TPA Internacional
+VTV
+TCV Internacional
+KBS World
+Arirang TV
+The Filipino Channel
+GMA Pinoy TV
+Kapatid Channel
+TV Chile
+Telefe Internacional
+Hunan TV
+MBC
+Las Estrellas
+RCN Nuestra Tele Internacional
+Caracol Internacional
+
+# --- Assinatura: tematicos ---
+SIC Novelas
+SIC Radical
+SIC Mulher
+SIC Caras
+Globo
+Canal Q
+24Kitchen
+Food Network
+E! Entertainment Television
+TLC
+CBS Reality
+Arte
+FashionTV
+F Men
+Zee TV
+Luxe TV
+Fuel TV
+Style Network
+TLNovelas
+RBTI
+Ginx eSports TV
+Woohoo
+Telepace
+Padre Pio TV
+Investigation Discovery
+GMA Life TV
+TLN Network
+AMC Crime
+Casa e Cozinha
+
+# --- Series ---
+AXN
+AXN White
+VinTV
+Star Channel
+Star Life
+Star Crime
+Star Comedy
+Syfy
+
+# --- Filmes ---
+TVCine Top
+TVCine Edition
+TVCine Emotion
+TVCine Action
+Canal Hollywood
+Star Movies
+AXN Movies
+AMC
+Cinema One
+Cine Mo!
+
+# --- Documentarios ---
+AMC Break
+Discovery Channel
+Odisseia
+Historia
+National Geographic
+National Geographic Wild
+Travel Channel
+
+# --- Noticias ---
+SIC Noticias
+RTP Noticias
+CNN Portugal
+Now
+Record News
+Euronews
+CNN International
+Bloomberg Television
+Sky News
+CNBC
+AR TV 24h
+BBC World News
+Al Jazeera
+France 24 EN
+France 24 FR
+TVE 24H
+Fox News Channel
+RAI News 24
+RT
+Phoenix Infonews
+GMA News TV
+ABS-CBN News Channel
+AksyonTV International
+TeleRadyo Serbisyo
+CGTN
+
+# --- Desporto ---
+A Bola TV
+Sport TV 1
+Sport TV 2
+Sport TV 3
+Sport TV 4
+Sport TV 5
+Sport TV 6
+Sport TV 7
+Sport TV +
+DAZN 1
+DAZN 2
+DAZN 3
+DAZN 4
+DAZN 5
+DAZN 6
+11
+Benfica TV
+Eurosport 1
+Eurosport 2
+RAI Sport
+PFC
+Caca e Pesca
+Real Madrid TV
+Sporting TV
+
+# --- Infantojuvenil ---
+Cartoonito
+Disney Channel
+Disney Junior
+Canal Panda
+Panda Kids
+SIC K
+Nickelodeon
+Nick Jr.
+Cartoon Network
+Baby TV
+Kanuca TV
+
+# --- Musica ---
+MTV
+MCM Top
+MCM Pop
+Mezzo
+Mezzo Live HD
+Stingray iConcerts
+Afro Music Channel
+Trace Urban
+Myx
+
+# --- Adultos ---
+Playboy TV
+HOT
+XXL
+Venus
+
+# --- Outros ---
+TV Cancao Nova
+RIT
+
+# --- Portugueses no estrangeiro ---
+RTP Mundo
+RTP Africa
+SIC Internacional
+SIC Internacional Africa
+TVI Internacional
+TVI Africa
+Sport TV Africa 1
+
+# --- Renomeados / extintos ---
+Canal 1
+TV2
+CNL
+NTV
+RTPN
+Lusomundo Action
+Lusomundo Gallery
+Lusomundo Happy
+Lusomundo Premium
+Reality TV
+The Biography Channel
+TVCine
+TVCine 4 HD
+BBC Prime
+Zone Club
+Sony Entertainment Television
+Discovery Travel Living
+Globo Premium
+Sport TV Live
+Sport TV Golfe
+RTP Informacao
+iConcerts
+AXN Black
+Boomerang Portugal
+Panda Biggs
+Biggs
+TVCine 1
+TVCine 2
+TVCine 3
+TVCine 4
+Fox
+Fox Life
+Fox Crime
+Fox Comedy
+Fox Movies
+TeleUno
+BBC Entertainment
+Galavision
+NBC Portugal
+TNT
+Sol Musica
+GNT
+Muzzik
+Canal Brasil
+SIC Gold
+SIC Sempre Gold
+SIC Comedia
+Locomotion
+Animax
+Sexy Hot
+Rede Telecine
+Infinito
+JimJam
+Bloomberg Espanha
+People + Arts
+Disney Cinemagic
+Sport TV Liga Inglesa HD
+ESPN Classic
+ESPN America
+Boomerang Europa
+Cartoon Network Europa
+KidsCo
+TCM
+Bio
+Discovery Turbo
+Sport TV HD
+MGM Portugal
++TVI
+Eurosport 2 Xtra
+MOV
+Discovery Civilization
+Discovery Science
+A&E
+Baby First TV
+Motors TV
+Eurosport News
+TVSeries
+mvm
+Regioes TV
+Discovery Showcase HD
+Fine Living Network
+Fox Next
+FX
+MTV Music
+MTV 80s
+VH1
+MCS Extreme
+MCS Tennis
+MCS Bien-Etre
+Casa Club
+TVI24
+TVI Ficcao
+Crime & Investigation
+TV Mundial
+Blaze
+Angelus TV
+MTV 00s
+MTV Live

@@ -1,6 +1,41 @@
 # iptvpt
 
-Lista IPTV em formato M3U com dez canais e streams HLS.
+Lista IPTV em formato M3U com os canais de TV encontrados no servidor Flussonic
+`http://50.7.120.34:8080` (streams HLS em `http://50.7.120.34:8080/NOME/index.m3u8`).
+
+## Canais descobertos (14)
+
+### Válidos / estáveis
+
+| Canal | Nome no servidor | URL |
+|-------|------------------|-----|
+| AXN Black | `AXN_BLACK` | http://50.7.120.34:8080/AXN_BLACK/index.m3u8 |
+| Canal 11 | `CANAL_11` | http://50.7.120.34:8080/CANAL_11/index.m3u8 |
+| RTP 1 | `RTP_1` | http://50.7.120.34:8080/RTP_1/index.m3u8 |
+| SIC | `SIC` | http://50.7.120.34:8080/SIC/index.m3u8 |
+| Sport TV Mais | `SPORT_TV_MAIS` | http://50.7.120.34:8080/SPORT_TV_MAIS/index.m3u8 |
+| TVI | `TVI` | http://50.7.120.34:8080/TVI/index.m3u8 |
+| TVI Reality | `TVI_REALITY` | http://50.7.120.34:8080/TVI_REALITY/index.m3u8 |
+
+### Intermitentes (online esporadicamente)
+
+| Canal | Nome no servidor | URL |
+|-------|------------------|-----|
+| Discovery | `DISCOVERY` | http://50.7.120.34:8080/DISCOVERY/index.m3u8 |
+| RTP 2 | `RTP_2` | http://50.7.120.34:8080/RTP_2/index.m3u8 |
+| RTP 3 | `RTP_3` | http://50.7.120.34:8080/RTP_3/index.m3u8 |
+| RTP Memória | `RTP_MEMORIA` | http://50.7.120.34:8080/RTP_MEMORIA/index.m3u8 |
+| Sporting TV | `SPORTING_TV` | http://50.7.120.34:8080/SPORTING_TV/index.m3u8 |
+| TVI Ficção | `TVI_FICCAO` | http://50.7.120.34:8080/TVI_FICCAO/index.m3u8 |
+| Panda Biggs | `PANDA_BIGGS` | http://50.7.120.34:8080/PANDA_BIGGS/index.m3u8 |
+| Porto Canal | `PORTO_CANAL` | http://50.7.120.34:8080/PORTO_CANAL/index.m3u8 |
+
+A lista completa está em [`iptv.m3u`](iptv.m3u) (todos os 14 canais) e em
+[`canais_encontrados_v2.txt`](canais_encontrados_v2.txt).
+
+> Nota: o servidor pode demorar ~10 s a responder quando está sob carga; os scripts
+> usam `--max-time 25 --connect-timeout 10` para não classificar como `000` (timeout)
+> canais que apenas estão lentos.
 
 ## Como usar a playlist
 
@@ -12,3 +47,48 @@ Lista IPTV em formato M3U com dez canais e streams HLS.
 3. Aguarde o carregamento da playlist e selecione o canal desejado.
 
 Os canais são transmitidos por links externos. A disponibilidade pode variar conforme o servidor de origem e a conexão.
+
+## Atualização automática (GitHub Actions / CI)
+
+O repositório tem workflows que fazem a varredura e atualizam os resultados automaticamente:
+
+- **`.github/workflows/scan.yml`** — corre **a cada 6 horas** (`cron: 0 */6 * * *`) e também pode ser
+  lançado manualmente (`workflow_dispatch`, com inputs `waves` e `concurrency`). Usa o script
+  `ci_scan.sh` (une `wordlist_expandida.txt` + `wordlist_wikipedia.txt` + `wordlist_grelha.txt` + canais já conhecidos),
+  valida `HTTP 200` com corpo HLS (`> 50` bytes), gera `iptv_online.m3u` com `gerar_m3u_online.py`,
+  publica os resultados como artefacto (`canais_online.txt`, `iptv_online.m3u`,
+  `resultados_ci_bruto.txt`, retenção 30 dias) e faz commit + push automático de
+  `canais_online.txt` e `iptv_online.m3u` quando há alterações.
+- **`.github/workflows/deep-scan.yml`** — varredura profunda **manual** (`workflow_dispatch`,
+  `waves=4`, `concurrency=80`, `delay=10s`), com artefactos de retenção 90 dias.
+
+## Scripts e ferramentas
+
+| Ficheiro | Descrição |
+|----------|-----------|
+| `scan.sh` | Varredura simples (wordlist.txt, paralela). |
+| `scan_v2.sh` | Varredura multi-ondas, 5 formatos de URL, valida tamanho do corpo. |
+| `scan_wiki.sh` | Varredura de uma wordlist gerada (por omissão `wordlist_wikipedia.txt`); aceita wordlist alternativa (ex.: `wordlist_grelha.txt`). |
+| `ci_scan.sh` | Varredura usada pelo CI (une wordlists, valida `200` + corpo `> 50` bytes). |
+| `retest_intermitentes.sh` | Re-testa nomes que deram `000` (timeout/falha de ligação) com várias tentativas (`nomes tries timeout conc`). |
+| `gerar_wordlist.py` | Gera variantes de nomes a partir de uma lista (`gerar_wordlist.py [IN] [OUT]`). |
+| `gerar_m3u_online.py` | Gera `iptv_online.m3u` a partir de `canais_online.txt`. |
+
+## Wordlists
+
+- `wordlist.txt` (381 entradas) — primeira wordlist.
+- `wordlist_expandida.txt` (757 entradas) — expansão com variações de nomes.
+- `nomes_wikipedia.txt` (283 nomes) — nomes de canais extraídos da
+  [Lista de canais de televisão de Portugal](https://pt.wikipedia.org/wiki/Lista_de_canais_de_televis%C3%A3o_de_Portugal)
+  (TV aberta, assinatura PT/internacionais, canais renomeados e extintos).
+- `wordlist_wikipedia.txt` (2382 entradas) — variantes geradas (maiúsculas sem acentos,
+  separadores `_`, `-` ou nenhum, `+` → `PLUS`/`MAIS`, `&` → `E`/`AND`, números `1`↔`01`,
+  sufixos `_HD`/`_SD`; os sufixos de qualidade também são removidos para gerar a forma base).
+- `nomes_grelha_vodafone.txt` (140 nomes) — grelha de canais Vodafone Portugal
+  («Nova grelha de canais sem TV Box», abril/2025, canais RF/TDT e Canal Digital).
+- `wordlist_grelha.txt` (1232 entradas) — variantes geradas a partir da grelha Vodafone.
+
+> Nota: a lista do Scribd (`Grelha-Canais-Sem-Tv-Box`) não foi acessível porque o conteúdo
+> está protegido por paywall/visualização condicionada. A grelha em PDF da Vodafone foi
+> totalmente extraída e os seus nomes foram incluídos nas wordlists (revelaram os canais
+> intermitentes `PANDA_BIGGS` e `PORTO_CANAL`).

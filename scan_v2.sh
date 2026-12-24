@@ -46,9 +46,10 @@ testar_um() {
     else
         url="${BASE}/${name}/${fmt}"
     fi
-    local code body_len
-    code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 --connect-timeout 5 "$url" 2>/dev/null)
-    body_len=$(curl -s -o /dev/null -w "%{size_download}" --max-time 10 --connect-timeout 5 "$url" 2>/dev/null)
+    local out code body_len
+    out=$(curl -s -o /dev/null -w "%{http_code} %{size_download}" --max-time 25 --connect-timeout 10 "$url" 2>/dev/null)
+    code="${out%% *}"; body_len="${out##* }"
+    case "$body_len" in ''|*[!0-9]*) body_len=0 ;; esac
     echo "${code}  ${body_len}  ${name}  ${fmt:-raiz}  ${url}" >> "$TMP"
     if [ "$code" = "200" ] && [ "$body_len" -gt 50 ]; then
         echo "  [VALIDO] ${name}  (fmt=${fmt:-raiz})  HTTP 200  body=${body_len}B"

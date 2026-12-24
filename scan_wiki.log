@@ -1,0 +1,15 @@
+==> Base: http://50.7.120.34:8080 | Wordlist: wordlist_wikipedia.txt (2424) | Conc: 50
+  [VALIDO] AXN_BLACK  HTTP 200  body=182B
+  [VALIDO] RTP_1  HTTP 200  body=182B
+  [VALIDO] SPORT_TV_MAIS  HTTP 200  body=182B
+  [VALIDO] TVI  HTTP 200  body=182B
+==> Concluido. Validos unicos: 4
+AXN_BLACK
+RTP_1
+SPORT_TV_MAIS
+TVI
+==> Codigos HTTP:
+   2391 404
+     29 000
+      4 200
+==> Bruto: resultados_wiki_bruto.txt | Validos: resultados_wiki_validos.txt

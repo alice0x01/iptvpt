@@ -1,0 +1,149 @@
+# Nomes de canais da grelha Vodafone "Sem TV Box" (PDF abr/25)
+# Fonte: pdf-grelha-canais-sem-tv-box_compress.pdf
+# Nomes abertos (TDT + Canal Digital) sem duplicados, sem numeros de grelha.
+
+# --- TDT / RF ---
+RTP 1
+RTP 2
+SIC
+TVI
+SIC Noticias
+RTP 3
+CNN PT
+CMTV
+News Now
+Globo
+Canal 11
+SIC Mulher
+Eurosport
+Sport TV +
+Disney Channel
+Disney Junior
+Cartoon Network
+Panda
+Hollywood
+Star Movies
+Star
+AXN
+Star Life
+Star Crime
+AXN White
+AXN Movies
+AMC
+Discovery
+Nat Geo
+Historia
+TV Record
+AR TV
+
+# --- Canal Digital: variantes HD/SD ---
+RTP1 HD
+RTP 2 HD
+SIC HD
+TVI HD
+SIC N HD
+RTP3 HD
+CNN HD
+CMTV HD
+SPORTV+ HD
+Globo HD
+SIC K
+Porto Canal HD
+SIC Caras SD
+SIC R HD
+SIC M HD
+RTP Memoria
+24 Kitchen HD
+Canal Q
+SCP HD
+Eurosport HD
+Fuel TV HD
+Disney
+Euronews PT
+Panda
+Panda Biggs
+Hollywood HD
+Cinemundo HD
+Star Movies HD
+Star HD
+AXN HD
+StarLife HD
+Star Crime HD
+Star Comedy HD
+AXN W HD
+AXN Movies
+Syfy
+AMC HD
+HGTV
+MTV Portugal HD
+Trace
+MTV 00s
+Trace Toca
+Discovery HD
+Nat Geo HD
+Odisseia HD
+AMC Break
+Historia
+Nat Geo Wild HD
+E! HD
+TLC HD
+Travel
+Food Network
+Fashion TV
+Gametoon HD
+Ginx
+Casa e Cozinha SD
+Canal 11 HD
+Sky News
+BBC World
+CNBC
+DW
+Canal 180
+TVC News
+RT Doc
+TVI Reality
+Eurosport 2 HD
+A Bola TV HD
+Cartoonito
+Nickelodeon HD
+MCM Top HD
+C Music
+S+ HD
+Panda Kids
+ID
+TV Record HD
+Insight TV HD
+AR TV
+Record News
+Euronews ENG
+Bloomberg
+Al Jazeera English
+TVE 24h
+France 24 Eng
+AMC Crime
+France 24 Fr
+RTP Madeira
+RTP Acores
+Localvisao HD
+RTP Africa
+TPA
+TV Galicia
+TVEi
+TV5 Monde
+RAI Uno
+News Now
+Russia Today
+PRO TV International
+NHK World
+Cubavision
+Freedom
+Cancao Nova
+Kuriakos TV HD
+Dizi
+V+
+SIC Novelas
+UNIFE
+Funbox 4K
+Insight UHD
+# --- 4K ---
+# (Funbox 4K e Insight UHD ja listados acima)

@@ -1,0 +1,17 @@
+==> Base: http://50.7.120.34:8080 | Wordlist: wordlist_grelha.txt (1232) | Conc: 50
+  [VALIDO] CANAL_11  HTTP 200  body=182B
+  [VALIDO] RTP_1  HTTP 200  body=182B
+  [VALIDO] SIC  HTTP 200  body=183B
+  [VALIDO] TVI  HTTP 200  body=182B
+  [VALIDO] TVI_REALITY  HTTP 200  body=182B
+==> Concluido. Validos unicos: 5
+CANAL_11
+RTP_1
+SIC
+TVI
+TVI_REALITY
+==> Codigos HTTP:
+   1198 404
+     29 000
+      5 200
+==> Bruto: resultados_grelha_bruto.txt | Validos: resultados_grelha_validos.txt
