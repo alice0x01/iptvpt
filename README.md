@@ -53,26 +53,38 @@ Os canais são transmitidos por links externos. A disponibilidade pode variar co
 O repositório tem workflows que fazem a varredura e atualizam os resultados automaticamente:
 
 - **`.github/workflows/scan.yml`** — corre **a cada 6 horas** (`cron: 0 */6 * * *`) e também pode ser
-  lançado manualmente (`workflow_dispatch`, com inputs `waves` e `concurrency`). Usa o script
-  `ci_scan.sh` (une `wordlist_expandida.txt` + `wordlist_wikipedia.txt` + `wordlist_grelha.txt` + canais já conhecidos),
-  valida `HTTP 200` com corpo HLS (`> 50` bytes), gera `iptv_online.m3u` com `gerar_m3u_online.py`,
-  publica os resultados como artefacto (`canais_online.txt`, `iptv_online.m3u`,
-  `resultados_ci_bruto.txt`, retenção 30 dias) e faz commit + push automático de
-  `canais_online.txt` e `iptv_online.m3u` quando há alterações.
+  lançado manualmente (`workflow_dispatch`, com inputs `waves` e `concurrency`).
+  Usa o `scanner.py` (assíncrono, HTTP keep-alive, concorrência adaptativa, validação
+  `HTTP 200` + `#EXTM3U`). Cada execução testa sempre os canais conhecidos e os que já
+  estiveram online, os nomes novos, e **1/6 dos restantes** por rotação (ciclo completo em 24 h),
+  para não sobrecarregar o servidor. O estado guarda-se em cache do Actions. Gera
+  `iptv_online.m3u` com `gerar_m3u_online.py`, publica os resultados como artefacto
+  (`canais_online.txt`, `iptv_online.m3u`, `resultados_ci_bruto.txt`, `scan_state.json`,
+  retenção 30 dias) e faz commit + push automático de `canais_online.txt` e `iptv_online.m3u`
+  quando há alterações.
 - **`.github/workflows/deep-scan.yml`** — varredura profunda **manual** (`workflow_dispatch`,
-  `waves=4`, `concurrency=80`, `delay=10s`), com artefactos de retenção 90 dias.
+  `waves=4`, `concurrency=80`, `delay=10s`), testa **todos** os nomes (`--full --rotate 0`) e
+  repete os suspeitos em cada onda; artefactos com retenção de 90 dias.
 
 ## Scripts e ferramentas
 
 | Ficheiro | Descrição |
 |----------|-----------|
+| `scanner.py` | **Scanner principal** (usado pelo CI): assíncrono sem dependências externas, HTTP/1.1 keep-alive, concorrência adaptativa (reduz se o servidor ficar lento), valida `200` + `#EXTM3U`, estado persistente com rotação (1/6 por execução), ondas para re-testar suspeitos. |
 | `scan.sh` | Varredura simples (wordlist.txt, paralela). |
 | `scan_v2.sh` | Varredura multi-ondas, 5 formatos de URL, valida tamanho do corpo. |
 | `scan_wiki.sh` | Varredura de uma wordlist gerada (por omissão `wordlist_wikipedia.txt`); aceita wordlist alternativa (ex.: `wordlist_grelha.txt`). |
-| `ci_scan.sh` | Varredura usada pelo CI (une wordlists, valida `200` + corpo `> 50` bytes). |
+| `ci_scan.sh` | Varredura bash usada pelo CI antigo (une wordlists, valida `200` + corpo `> 50` bytes). |
 | `retest_intermitentes.sh` | Re-testa nomes que deram `000` (timeout/falha de ligação) com várias tentativas (`nomes tries timeout conc`). |
 | `gerar_wordlist.py` | Gera variantes de nomes a partir de uma lista (`gerar_wordlist.py [IN] [OUT]`). |
 | `gerar_m3u_online.py` | Gera `iptv_online.m3u` a partir de `canais_online.txt`. |
+
+Exemplo de execução manual do scanner:
+
+```bash
+python3 scanner.py --full --rotate 0 --waves 4 --delay 10   # varredura completa
+python3 scanner.py --rotate 6 --conc 60                     # rotina (1/6 dos 404 + fixos)
+```
 
 ## Wordlists
 

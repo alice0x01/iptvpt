@@ -7,12 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       waves:
-        description: "Numero de ondas (re-testa para apanhar intermitentes)"
+        description: "Numero de ondas (re-testes aos canais suspeitos/intermitentes)"
         default: "1"
         required: false
       concurrency:
-        description: "Requisicoes em paralelo"
-        default: "100"
+        description: "Requisicoes em paralelo (inicial; o scanner ajusta automaticamente)"
+        default: "60"
         required: false
 
 permissions:
@@ -33,13 +33,33 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Restaurar estado da varredura (cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: scan_state.json
+          key: scan-state-${{ github.run_id }}
+          restore-keys: |
+            scan-state-
+
       - name: Executar varredura
         env:
           WAVES: ${{ github.event.inputs.waves || '1' }}
-          CONC: ${{ github.event.inputs.concurrency || '100' }}
+          CONC: ${{ github.event.inputs.concurrency || '60' }}
         run: |
-          chmod +x ci_scan.sh
-          bash ci_scan.sh "http://50.7.120.34:8080" "$CONC" 0 "$WAVES"
+          python3 scanner.py \
+            --base "http://50.7.120.34:8080" \
+            --conc "$CONC" \
+            --waves "$WAVES" \
+            --rotate 6 \
+            --slot auto
+
+      - name: Guardar estado da varredura (cache)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: scan_state.json
+          key: scan-state-${{ github.run_id }}
 
       - name: Gerar playlist online (iptv_online.m3u)
         run: python3 gerar_m3u_online.py
@@ -53,6 +73,7 @@ jobs:
             canais_online.txt
             iptv_online.m3u
             resultados_ci_bruto.txt
+            scan_state.json
           if-no-files-found: ignore
           retention-days: 30
 

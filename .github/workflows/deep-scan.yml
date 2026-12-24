@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       waves:
-        description: "Numero de ondas (re-testes para apanhar intermitentes)"
+        description: "Numero de ondas (1 passagem completa + re-testes aos suspeitos/intermitentes)"
         default: "4"
         required: false
       concurrency:
-        description: "Requisicoes em paralelo"
+        description: "Requisicoes em paralelo (inicial; o scanner ajusta automaticamente)"
         default: "80"
         required: false
       delay:
-        description: "Intervalo entre ondas (segundos)"
+        description: "Pausa entre ondas (segundos)"
         default: "10"
         required: false
 
@@ -34,14 +34,35 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Executar varredura profunda (varias ondas)
+      - name: Restaurar estado da varredura (cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: scan_state.json
+          key: scan-state-${{ github.run_id }}
+          restore-keys: |
+            scan-state-
+
+      - name: Executar varredura profunda (todos os nomes + ondas)
         env:
           WAVES: ${{ github.event.inputs.waves || '4' }}
           CONC: ${{ github.event.inputs.concurrency || '80' }}
           DELAY: ${{ github.event.inputs.delay || '10' }}
         run: |
-          chmod +x ci_scan.sh
-          bash ci_scan.sh "http://50.7.120.34:8080" "$CONC" "$DELAY" "$WAVES"
+          python3 scanner.py \
+            --base "http://50.7.120.34:8080" \
+            --conc "$CONC" \
+            --waves "$WAVES" \
+            --delay "$DELAY" \
+            --rotate 0 \
+            --full
+
+      - name: Guardar estado da varredura (cache)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: scan_state.json
+          key: scan-state-${{ github.run_id }}
 
       - name: Gerar playlist online (iptv_online.m3u)
         run: python3 gerar_m3u_online.py
@@ -55,6 +76,7 @@ jobs:
             canais_online.txt
             iptv_online.m3u
             resultados_ci_bruto.txt
+            scan_state.json
           if-no-files-found: ignore
           retention-days: 90
 
