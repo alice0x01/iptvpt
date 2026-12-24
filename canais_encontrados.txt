@@ -1,0 +1,16 @@
+# Canais confirmados no servidor Flussonic (http://50.7.120.34:8080)
+# Formato: http://50.7.120.34:8080/NOME_DO_CANAL/index.m3u8
+# Gerado por varredura de wordlist (381 candidatos) + re-teste de intermitentes.
+
+RTP_1
+RTP_2
+RTP_3
+RTP_MEMORIA
+SIC
+TVI
+TVI_REALITY
+TVI_FICCAO
+CANAL_11
+AXN_BLACK
+SPORT_TV_MAIS
+SPORTING_TV
