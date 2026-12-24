@@ -1,0 +1,23 @@
+# Canais confirmados no servidor Flussonic (http://50.7.120.34:8080)
+# Formato: http://50.7.120.34:8080/NOME_DO_CANAL/index.m3u8
+# Gerado por varredura aprofundada (2 varreduras: scan.sh + scan_v2.sh)
+# Wordlist expandida: 757 candidatos x 5 formatos x 3 ondas = >11.000 testes
+# Canais marcados (INTERMITENTE) estao online esporadicamente.
+
+# --- VALIDOS (confirmados com HTTP 200 + playlist HLS) ---
+RTP_1
+SIC
+TVI
+TVI_REALITY
+CANAL_11
+AXN_BLACK
+SPORT_TV_MAIS
+
+# --- INTERMITENTES (confirmados com HTTP 200 em pelo menos uma varredura,
+#     mas estao offline/esporadicos consoante o momento) ---
+RTP_2
+RTP_3
+RTP_MEMORIA
+TVI_FICCAO
+SPORTING_TV
+DISCOVERY
