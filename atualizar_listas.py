@@ -1,15 +1,25 @@
 #!/usr/bin/env python3
 """Atualiza as listas de canais de forma cumulativa (NUNCA remove canais).
 
-- Le canais_online.txt (lista cumulativa de canais ja descobertos)
-- Gera iptv_online.m3u com todos os canais descobertos (cumulativo)
+- Le canais_online.txt (HTTP), canais_rtsp.txt e canais_rtmp.txt (protocolos)
+- Gera iptv_online.m3u com todos os canais descobertos (cumulativo), preferindo
+  sempre o URL HTTP quando o canal funciona por HTTP, senao RTSP, senao RTMP
 - Acrescenta ao iptv.m3u principal apenas os canais que ainda nao constam,
-  preservando intactas todas as linhas existentes (nunca remove nem edita).
+  preservando intactas todas as linhas existentes (nunca remove nem edita)
 """
 
 import argparse
 import os
-import re
+
+from iptv_util import (
+    channel_from_url,
+    host_from_base,
+    http_url,
+    load_m3u_names,
+    rtmp_url,
+    rtsp_url,
+    write_names_atomic,
+)
 
 BASE = os.environ.get("IPTV_BASE", "http://50.7.120.34:8080")
 
@@ -31,8 +41,6 @@ DISPLAY = {
     "PORTO_CANAL": "Porto Canal",
 }
 
-M3U_ID_RE = re.compile(r"/([A-Za-z0-9_.+-]+)/index\.m3u8")
-
 
 def pretty(name):
     if name in DISPLAY:
@@ -42,7 +50,7 @@ def pretty(name):
 
 def read_names(path):
     names = set()
-    if os.path.exists(path):
+    if path and os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             for line in f:
                 s = line.strip()
@@ -57,7 +65,9 @@ def channel_ids(text):
         s = line.strip()
         if not s or s.startswith("#"):
             continue
-        ids.update(M3U_ID_RE.findall(s))
+        name = channel_from_url(s)
+        if name:
+            ids.add(name)
     return ids
 
 
@@ -68,20 +78,39 @@ def write_atomic(path, content):
     os.replace(tmp, path)
 
 
-def build_online_m3u(names, base):
+def build_urls(http_names, rtsp_names, rtmp_names, base):
+    """Mapa nome -> melhor URL (preferencia: HTTP > RTSP > RTMP)."""
+    host = host_from_base(base)
+    urls = {}
+    protos = {}
+    for n in sorted(http_names):
+        urls[n] = http_url(base, n)
+        protos[n] = "http"
+    for n in sorted(rtsp_names):
+        if n not in urls:
+            urls[n] = rtsp_url(host, n)
+            protos[n] = "rtsp"
+    for n in sorted(rtmp_names):
+        if n not in urls:
+            urls[n] = rtmp_url(host, n)
+            protos[n] = "rtmp"
+    return urls, protos
+
+
+def build_online_m3u(urls, base):
     lines = [
         "#EXTM3U",
         "# Canais descobertos (lista cumulativa; nunca remove canais)",
         f"# Servidor: {base}",
         "",
     ]
-    for n in names:
+    for n in sorted(urls):
         lines.append(f"#EXTINF:-1,{pretty(n)}")
-        lines.append(f"{base}/{n}/index.m3u8")
+        lines.append(urls[n])
     return "\n".join(lines) + "\n"
 
 
-def append_to_main_m3u(names, main_path, base):
+def append_to_main_m3u(names, main_path, urls):
     """Acrescenta ao iptv.m3u apenas os nomes ainda nao presentes."""
     if os.path.exists(main_path):
         with open(main_path, encoding="utf-8", newline="") as f:
@@ -89,7 +118,8 @@ def append_to_main_m3u(names, main_path, base):
     else:
         content = "#EXTM3U\n"
 
-    existing = {x.upper() for x in channel_ids(content)}
+    current = channel_ids(content)
+    existing = {x.upper() for x in current}
     added = []
     for n in names:
         if n.upper() in existing:
@@ -98,7 +128,7 @@ def append_to_main_m3u(names, main_path, base):
         added.append(n)
 
     if not added:
-        print(f"{main_path}: sem canais novos (mantidos {len(existing)} canais)")
+        print(f"{main_path}: sem canais novos (mantidos {len(current)} canais)")
         return added
 
     nl = "\r\n" if "\r\n" in content else "\n"
@@ -109,7 +139,7 @@ def append_to_main_m3u(names, main_path, base):
         content += "# DESCOBERTOS AUTOMATICAMENTE (adicionados pela varredura; nunca removidos)" + nl
     for n in added:
         content += f"#EXTINF:-1,{pretty(n)} (novo){nl}"
-        content += f"{base}/{n}/index.m3u8{nl}"
+        content += f"{urls[n]}{nl}"
 
     write_atomic(main_path, content)
     print(f"{main_path}: adicionados {len(added)} canais novos: {', '.join(added)}")
@@ -120,16 +150,28 @@ def main():
     p = argparse.ArgumentParser(description="Atualiza listas de canais (cumulativo, nunca remove)")
     p.add_argument("--base", default=BASE)
     p.add_argument("--in", dest="infile", default="canais_online.txt")
+    p.add_argument("--rtsp-in", dest="rtsp_infile", default="canais_rtsp.txt")
+    p.add_argument("--rtmp-in", dest="rtmp_infile", default="canais_rtmp.txt")
     p.add_argument("--online-out", default="iptv_online.m3u")
     p.add_argument("--main", default="iptv.m3u")
     args = p.parse_args()
     base = args.base.rstrip("/")
 
-    names = read_names(args.infile)
-    write_atomic(args.online_out, build_online_m3u(names, base))
-    print(f"{args.online_out}: {len(names)} canais (lista cumulativa)")
+    http_names = read_names(args.infile)
+    rtsp_names = read_names(args.rtsp_infile)
+    rtmp_names = read_names(args.rtmp_infile)
+    urls, protos = build_urls(http_names, rtsp_names, rtmp_names, base)
+    all_names = sorted(urls)
 
-    added = append_to_main_m3u(names, args.main, base)
+    write_atomic(args.online_out, build_online_m3u(urls, base))
+    print(
+        f"{args.online_out}: {len(all_names)} canais (lista cumulativa; "
+        f"HTTP={sum(1 for p in protos.values() if p == 'http')}, "
+        f"RTSP={sum(1 for p in protos.values() if p == 'rtsp')}, "
+        f"RTMP={sum(1 for p in protos.values() if p == 'rtmp')})"
+    )
+
+    added = append_to_main_m3u(all_names, args.main, urls)
     total = 0
     if os.path.exists(args.main):
         with open(args.main, encoding="utf-8") as f:

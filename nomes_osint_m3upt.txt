@@ -1,0 +1,90 @@
+# Snapshot M3UPT (bullets do README); fonte: https://raw.githubusercontent.com/LITUATUI/M3UPT/main/README.md; gerado em 2026-12-24
+RTP 1
+RTP 2
+SIC
+TVI
+RTP Notícias
+SIC Notícias
+CNN Portugal
+CNN Brasil
+Euronews PT
+ARTV
+RTP Memória
+RTP Açores
+RTP Madeira
+RTP África
+RTP Internacional
+TVI Internacional
+Porto Canal
+V+ TVI
+TVI Ficção
+TVI Reality
+Euronews EN
+Euronews ES
+Euronews IT
+Euronews FR
+Euronews DE
+teleSUR
+teleSUR English
+RT News
+RT America
+RT UK
+RT Español
+RT France
+RT Documentary
+CGTN
+CGTN Español
+CGTN Français
+Al Jazeera English
+France 24 English
+France 24 Español
+France 24 Français
+CNN International
+Reuters TV
+NHK World
+Deutsche Welle Español
+Deutsche Welle Deutsch
+Deutsche Welle Arabic
+TV5 Monde Info
+TVE 24h
+La 1
+La 2
+Gulli
+Trace Urban
+Canal 11 Internacional
+Fuel TV
+Red Bull TV
+Fashion TV
+Antena 1
+Antena 2
+Antena
+Antena 1 Açores
+Antena 1 Madeira
+RDP Internacional
+RDP África
+Rádio Comercial
+M8
+Rádio Oxigénio
+Rádio Renascença
+TSF
+Venice Classic Radio
+Over 1 cameras in Portuguese beaches
+MU: <https://mupt.com/iptv>
+🔽Downloader: 555677
+🔽Downloader: 55292
+🔽Downloader: 698449
+🔽Downloader: 652491
+🔽Downloader: 417716
+🔽Downloader: 644624
+🔽Downloader: 86897
+🔽Downloader: 4496169
+🔽Downloader: 48278
+Some channels only work with Portuguese IP, you need to use a [VPN](https://mupt.com/vpn) if you live outside Portugal.
+SoC: Amlogic S95Y5, S95A or S95X5 (fast, energy efficient and supports the modern AV1 video codec)
+RAM: 4 GB
+Firmware: [slimBOXtv (ATV version)](https://slimboxtv.ru/)
+Visit the project page at [GitHub](https://github.com/LITUATUI/MUPT).
+You can use the [Issues](https://github.com/LITUATUI/MUPT/issues) section to report bugs or broken links and the [Discussions](https://github.com/LITUATUI/MUPT/discussions) section for suggestions or general conversation.
+On Telegram join the [public group](https://t.me/mupt) to get updates and chat.
+We also have a group on [Signal](https://mupt.com/signal).
+Support this project with the purchase of an already configured [TV Box](https://mupt.com/tvbox) or with a [donation](https://mupt.com/donativo). Your support encourages me to dedicate more time to this project and gives you access to the private Telegram group.

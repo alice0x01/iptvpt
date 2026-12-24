@@ -1,0 +1,229 @@
+# Snapshot canaistvpt (bullets do README); fonte: https://raw.githubusercontent.com/thomraider12/canaistvpt/main/README.md; gerado em 2026-12-24
+RTP 1 HD
+RTP 2 HD
+SIC HD
+TVI HD
+SIC Notícias HD
+RTP  HD
+CNN Portugal HD
+V+TVI HD
+Porto Canal HD
+Euronews PT HD
+ARTV HD
+RTP Memória ᴅ
+TVI Reality HD
+Fama TV HD
+24h (ESP) HD
+La 1 (ESP) HD
+La 2 (ESP) HD
+TVGalicia (ESP) HD
+France 24 English HD
+France 24 Français HD
+Das Erste (GER) HD
+Globo (SP, Brasil) HD
+Record (SP, Brasil) HD
+CNN International (US) HD
+Fox Now (US) HD
+Bloomberg TV (US) HD
+BBC News (UK) HD
+SkyNews (UK) HD
+RTP Internacional HD
+RTP Madeira ᴅ
+RTP Açores HD
+RTP África ᴅ
+TVI Internacional HD
+TVI África ᴅ
+Eurosport 1 HD
+Eurosport 2 HD
+RTP Desporto 1 HD (não 24/7)
+RTP Desporto 2 HD (não 24/7)
+InFast TV HD
+Formula 1 Channel (US) HD
+Motorsport.tv (US) HD
+FIFA+ HD
+RedBull TV (US) HD
+Fuel TV (BR) HD
+Motorvision (NZ) HD
+SpeedVision (US) HD
+Top Gear (US) ᴅ/HD
+SIC Alta Definição HD
+SIC Replay HD
+TVI Ficção HD
+Rakuten Documentários HD
+Pluto TV Documentários (BR) HD
+Rakuten Top Movies HD
+MyTimeMovieNetwork (BR) HD
+MovieSphere (BR) HD
+Anime (BR) HD
+Rakuten Família HD
+Comedy Central Pluto TV (US) HD
+TravelXP HD
+5-Minute-Crafts (US) HD
+FailArmy (US) HD
+Love Nature 4K
+Fireplace 4K
+Stingray Naturescape HD
+Gametoon (US) HD
+Ubisoft TV (BR) HD
+Trace Urban HD
+Trace Toca HD
+Trace Brasil HD
+ClubbingTV HD
+VEVO (US) HD
+OnFM HD
+Rádio Comercial
+RFM
+Observador
+TSF
+Rádio Renascença
+CMRádio
+M8
+Rádio Voz Santo Tirso
+Fama Rádio
+Onda Viva
+MegaHits
+Nova Era
+Rádio Sudoeste
+NoveCinco
+Orbital
+HiperFM
+Linear
+Antena 1
+Antena 2
+Antena
+RDP África
+RDP Internacional
+RDP Açores
+RDP Madeira
+Rádio ZigZag
+Oxigénio
+Radar
+Smooth FM
+SuperFM
+Batida.fm
+Cidade FM
+Cidade Hip Hop
+Cidade Hoje
+Tuga FM
+Truckers FM
+Vila Praia de Âncora
+Esposende
+Ofir
+Leça da Palmeira
+Matosinhos
+Porto - Homem do Leme
+Porto - Carneiro
+Praia Canide Norte - Sul
+Espinho
+Esmoriz
+Furadouro
+Praia da Torreira
+Praia da Barra
+Costa Nova
+Praia de Mira
+Praia da Tocha
+Murtinheira
+Figueira da Foz
+Figueira da Foz - Buarcos
+Figueira da Foz - Cabedelo
+Praia Osso da Baleia
+Praia do Pedrógão
+Praia da Vieira
+São Pedro de Moel
+Nazaré - Forte S. Miguel Arcanjo
+Nazaré - Forte S. Miguel Arcanjo Panorâmica
+Nazaré - Forte S. Miguel Arcanjo - Baía
+Nazaré - Praia do Norte
+Nazaré - Praia do Norte panorâmica
+Nazaré - Praia da Vila
+Nazaré - Porto de Abrigo
+Foz do Arelho
+Peniche - Lagide
+Peniche - Supertubos
+Areia Branca
+Praia de Santa Rita
+Santa Cruz
+Santa Cruz - Praia Azul
+Praia da Calada
+São Lourenço
+Ribeira D'Ilhas
+Ericeira
+Matadouro + SkatePark
+Praia dos Pescadores
+Ericeira - Praia do Sul
+Foz do Lizandro
+Praia das Maçãs
+Praia Pequena
+Praia Grande - Norte
+Praia Grande - Sul
+Praia do Guincho - Norte
+Praia do Guincho - Sul
+Praia da Cresmina
+Baía de Cascais
+Praia da Conceição e Duquesa
+Praia das Moitas
+Tamariz
+São João do Estoril
+São Pedro do Estoril
+Praia das Avencas
+Parede
+Carcavelos
+Carcavelos - Calhau
+Praia da Torre
+Santo Amaro
+Paço de Arcos
+Caxias
+Costa de Caparica - S. João
+Costa de Caparica - CDS Norte
+Costa de Caparica - CDS Sul
+Costa de Caparica - Praia Nova
+Costa de Caparica - Riviera
+Costa de Caparica - Cabana do Pescador
+Fonte da Telha
+Lagoa de Albufeira
+Praia do Meco
+Praia das Bicas
+Praia Sesimbra
+Portinho da Arrábida
+Albarquel
+Troia
+Comporta
+Praia do Carvalhal
+Lagoa de Santo André
+S. Torpes
+Vila Nova de Milfontes - Franquia
+Vila Nova de Milfontes - Farol
+Vila Nova de Milfontes - Furnas Mar
+Almograve
+Zambujeira do Mar
+Odeceixe
+Monte Clérigo
+Arrifana
+Praia do Amado
+Praia da Luz
+Meia Praia
+Alvor
+Alvor Nascente
+Praia da Rocha
+Ferragudo - Praia Grande
+Carvoeiro
+Senhora da Rocha e Praia Nova
+Armação de Pêra
+Praia da Galé
+Praia do Peneco
+Vilamoura
+Faro
+Alagoa - Altura
+Praia Verde - Castro Marim
+Madeira - Ponta Pequena - Paul
+Madeira - Jardim do Mar
+Madeira - Porto Santo
+Praia das Rocas
+Ria de Aveiro - Murtosa
+Ferreira do Zêzere - Cable Park
+Ferreira do Zêzere - Lago Azul
+Ferreira do Zêzere - Dornes
+Lisboa - Cais do Sodré
+Lisboa - Belém
+Farol do Bugio Norte
+Farol do Bugio Sul

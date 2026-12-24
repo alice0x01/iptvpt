@@ -28,10 +28,13 @@ from collections import Counter
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
+from iptv_util import load_names, load_m3u_names, write_names_atomic
+
 DEFAULT_WORDLISTS = [
     "wordlist_expandida.txt",
     "wordlist_wikipedia.txt",
     "wordlist_grelha.txt",
+    "wordlist_osint.txt",
 ]
 MAX_BODY = 4096
 
@@ -184,35 +187,59 @@ async def http_get(conn, host_header, path):
     return code, body, size_dl, reusable
 
 
+HTTP_PATHS = ["index.m3u8", "playlist.m3u8"]
+
+
 async def fetch_one(name, http, sem, timeout, base):
-    path = f"/{name}/index.m3u8"
-    url = f"{base}{path}"
+    """Testa /NOME/index.m3u8 e, em fallback, /NOME/playlist.m3u8."""
+    url_index = f"{base}/{name}/index.m3u8"
     t0 = time.perf_counter()
+    best = None
     async with sem:
-        for attempt in range(2):
-            try:
-                conn = await http.acquire()
-            except (asyncio.TimeoutError, OSError, EOFError):
-                return Result(name, "000", 0, time.perf_counter() - t0, False, url)
-            reused = conn.reused
-            try:
-                code, body, size_dl, reusable = await asyncio.wait_for(
-                    http_get(conn, http.host_header, path), timeout=timeout
-                )
-                lat = time.perf_counter() - t0
-                http.release(conn, reusable)
-                ok = code == 200 and b"#EXTM3U" in body
-                return Result(name, str(code), size_dl, lat, ok, url)
-            except asyncio.TimeoutError:
-                conn.close()
-                return Result(name, "000", 0, time.perf_counter() - t0, False, url)
-            except (OSError, EOFError, ValueError, asyncio.IncompleteReadError, asyncio.LimitOverrunError):
-                conn.close()
-                if reused and attempt == 0:
-                    # ligacao keep-alive ja fechada pelo servidor: tenta nova
-                    continue
-                return Result(name, "000", 0, time.perf_counter() - t0, False, url)
-    return Result(name, "000", 0, time.perf_counter() - t0, False, url)
+        for fname in HTTP_PATHS:
+            path = f"/{name}/{fname}"
+            url = f"{base}{path}"
+            for attempt in range(2):
+                try:
+                    conn = await http.acquire()
+                except (asyncio.TimeoutError, OSError, EOFError):
+                    r = Result(name, "000", 0, time.perf_counter() - t0, False, url)
+                    if best is None or (best.code == "000" and r.code != "000"):
+                        best = r
+                    break
+                reused = conn.reused
+                try:
+                    code, body, size_dl, reusable = await asyncio.wait_for(
+                        http_get(conn, http.host_header, path), timeout=timeout
+                    )
+                    lat = time.perf_counter() - t0
+                    http.release(conn, reusable)
+                    ok = code == 200 and b"#EXTM3U" in body
+                    r = Result(name, str(code), size_dl, lat, ok, url)
+                    if best is None or (r.ok and not best.ok):
+                        best = r
+                    break
+                except asyncio.TimeoutError:
+                    conn.close()
+                    r = Result(name, "000", 0, time.perf_counter() - t0, False, url)
+                    if best is None:
+                        best = r
+                    break
+                except (OSError, EOFError, ValueError, asyncio.IncompleteReadError, asyncio.LimitOverrunError):
+                    conn.close()
+                    if reused and attempt == 0:
+                        continue
+                    r = Result(name, "000", 0, time.perf_counter() - t0, False, url)
+                    if best is None:
+                        best = r
+                    break
+            if best and best.ok:
+                return best
+            if best and best.code == "000":
+                break
+    if best is not None:
+        return best
+    return Result(name, "000", 0, time.perf_counter() - t0, False, url_index)
 
 
 def merge_result(old, new):
@@ -225,37 +252,6 @@ def merge_result(old, new):
     if old.code == "000" and new.code != "000":
         return new
     return old
-
-
-def load_names(files):
-    names = set()
-    for fn in files:
-        if not os.path.exists(fn):
-            continue
-        with open(fn, encoding="utf-8") as f:
-            for line in f:
-                s = line.strip()
-                if s and not s.startswith("#"):
-                    names.add(s)
-    return names
-
-
-M3U_ID_RE = re.compile(r"/([A-Za-z0-9_.+-]+)/index\.m3u8")
-
-
-def load_m3u_names(path):
-    names = set()
-    if path and os.path.exists(path):
-        try:
-            with open(path, encoding="utf-8") as f:
-                for line in f:
-                    s = line.strip()
-                    if not s or s.startswith("#"):
-                        continue
-                    names.update(M3U_ID_RE.findall(s))
-        except OSError:
-            pass
-    return names
 
 
 def load_state(path):
@@ -330,8 +326,9 @@ async def async_main(args):
     base = args.base.rstrip("/")
 
     known = load_names([args.known_file]) if args.known_file else set()
-    # Lista cumulativa: tudo o que ja foi descoberto (canais_online.txt + iptv.m3u)
-    discovered_prev = load_names([args.out]) | load_m3u_names(args.m3u)
+    # Lista cumulativa HTTP: tudo o que ja foi descoberto por HTTP
+    # (canais_online.txt + entradas HTTP do iptv.m3u; entradas RTSP/RTMP nao contam)
+    discovered_prev = load_names([args.out]) | load_m3u_names(args.m3u, {"http"})
     known |= discovered_prev
     all_names = load_names(args.wordlists) | known
 
@@ -398,6 +395,8 @@ async def async_main(args):
                 or n in known
                 or info.get("lo")
                 or info.get("c") == "000"
+                or r.code in ("401", "403", "429")
+                or (len(r.code) == 3 and r.code.startswith("3"))
                 or (r.code == "200" and not r.ok)
             ):
                 suspicious.append(n)
@@ -413,9 +412,7 @@ async def async_main(args):
     online_now = sorted(n for n, r in result_map.items() if r.ok)
     novos = sorted(set(online_now) - discovered_prev)
     cumulative = sorted(discovered_prev | set(online_now))
-    with open(args.out, "w", encoding="utf-8") as f:
-        for n in cumulative:
-            f.write(n + "\n")
+    write_names_atomic(args.out, cumulative)
 
     with open(args.results, "w", encoding="utf-8") as f:
         for n in sorted(result_map):
@@ -434,6 +431,7 @@ async def async_main(args):
             e["lo"] = now
         else:
             e["ok"] = 0
+        e["http"] = 1 if r.ok else 0
     save_state(args.state, state)
 
     codes = Counter(r.code for r in result_map.values())

@@ -1,0 +1,206 @@
+# Snapshot iptv-org channels PT (nomes + alt_names + network); fonte: https://iptv-org.github.io/api/channels.json; gerado em 2026-12-24
+A Bola TV
+AD Almada TV
+ADB TV
+AD Buraca TV
+ADVNCE
+Agueda.TV
+Águeda.TV
+Alma Lusa
+AMC Break
+Blaze
+A&E
+The Biography Channel
+AMC Crime
+Crimen + Investigaçao
+Animax
+ARTV
+Canal Parlamento
+AXN
+AXN Portugal
+AXN Movies
+AXN Black Portugal
+Animax Portugal
+Benfica TV
+Biggs
+Body Sex
+Bom Som TV
+Boomerang
+Campo Pequeno TV
+Canal 11
+Canal18
+Canal Blast
+Canal de Oracao Mana
+Canal de Oração Maná
+Canal Hollywood
+Canal Nos
+Canal Panda
+Canal Q
+Canal Um Europa
+Cartoonito
+Casa e Cozinha
+Cine Mundo
+CM TV
+CNN Portugal
+TVI24
+ConecTV Algarve
+Conta La
+Conta Lá
+Discovery Channel
+Disney Channel
+Disney Junior
+DSTV Pipoca
+Famatv
+Fama Rádio e Televisão
+Fox
+Fox Comedy
+Fox Crime
+Fox Life
+Fox Movies
+FUEL TV
+Globo
+Globo Now
+Historia
+História
+HOT
+HOT Man
+HOT Taboo
+iesTV
+Igreja Espírito Santo TV
+Kuriakos Cine
+Kuriakos Kids
+Kuriakos Music
+Kuriakos TV
+LocalVisao TV
+LocalVisão TV
+Mana Church Online
+Maná Church Online
+Mana Cirkev Online
+Maná Cirkev Online
+Mana Eglise Online
+Maná Église Online
+Mana Iglesia Online
+Maná Iglesia Online
+Mana Igreja Online
+Maná Igreja Online
+Mana Tserkov' Onlayn
+Maná Tserkov' Onlayn
+Morangos com Acucar
+Morangos com Açúcar
+MTV
+National Geographic
+National Geographic Wild
+News Now
+Nickelodeon
+Nick Jr.
+Norte Litoral TV
+Nos Studios
+Novo Tempo Portugal
+Novum Canal
+NPC Radio e TV
+NPC Rádio e TV
+Odisseia
+Canal Odisseia
+ON FM
+Panda Kids
+Porto Canal
+Radio Clube de Lamego
+Radio Clube TV
+Radio Sines
+Rádio Sines
+Radio Televisao Crista
+Radio Televisão Cristã
+Record News
+Record News Internacional
+RecordTV Europa
+RFPtv
+Rádio do Folclore Português TV
+RTP 1
+RTP 2
+RTP Acores
+RTP Açores
+RTP Africa
+RTP África
+RTP Madeira
+RTPm America
+RTPi América
+RTPm Asia
+RTP Memoria
+RTP Memória
+RTP Mundo
+RTP Internacional
+RTP Noticias
+RTP
+SIC
+SIC Alta Definicao
+SIC Alta Definição
+SIC Caras
+SIC Internacional
+SIC Internacional Africa
+SIC Internacional África
+SIC K
+SIC Mulher
+SIC Noticias
+SIC Notícias
+SIC Novelas
+SIC Radical
+SIC Replay
+Sobrenatural TV
+S+
+Sporting TV
+Sport TV1
+Sport TV2
+Sport TV
+Sport TV4
+Sport TV5
+Sport TV6
+Sport TV7
+Sport TV Africa 1
+Sport TV África 1
+Sport TV+
+Star Channel
+Star Comedy
+Star Crime
+Star Life
+Star Movies
+Syfy
+TLC
+TLN Network
+TV Cancao Nova
+TV Canção Nova
+TVCine Action
+TVCine Edition
+TVCine Emotion
+TVCine Top
+TV Fatima
+TV Fátima
+TVI
+TVI Africa
+TVI África
+TVI Ficcao
+TVI Ficção
+TVI Internacional
+TVI Reality
+TV Mana 1
+TV Maná 1
+TV Mana 2
+TV Maná 2
+TV Mana Brasil
+TV Maná Brasil
+TV Mana English
+TV Maná English
+TV Mana Espanhol
+TV Maná Español
+TV Mana Hindi
+TV Maná Hindi
+TV Mana Russkiy
+TV Maná Russkiy
+TV Verdade
+Unife TV
+Unifé TV
+VinTV
+VITEC Azores TV
+V+ TVI
+Way TV
+WEB TV Paixao FM
+WEB TV Paixão FM

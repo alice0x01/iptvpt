@@ -1,0 +1,496 @@
+# Snapshot OSINT combinado (iptv-org PT + M3UPT + canaistvpt); gerado em 2026-12-24
+A Bola TV
+AD Almada TV
+ADB TV
+AD Buraca TV
+ADVNCE
+Agueda.TV
+Águeda.TV
+Alma Lusa
+AMC Break
+Blaze
+A&E
+The Biography Channel
+AMC Crime
+Crimen + Investigaçao
+Animax
+ARTV
+Canal Parlamento
+AXN
+AXN Portugal
+AXN Movies
+AXN Black Portugal
+Animax Portugal
+Benfica TV
+Biggs
+Body Sex
+Bom Som TV
+Boomerang
+Campo Pequeno TV
+Canal 11
+Canal18
+Canal Blast
+Canal de Oracao Mana
+Canal de Oração Maná
+Canal Hollywood
+Canal Nos
+Canal Panda
+Canal Q
+Canal Um Europa
+Cartoonito
+Casa e Cozinha
+Cine Mundo
+CM TV
+CNN Portugal
+TVI24
+ConecTV Algarve
+Conta La
+Conta Lá
+Discovery Channel
+Disney Channel
+Disney Junior
+DSTV Pipoca
+Famatv
+Fama Rádio e Televisão
+Fox
+Fox Comedy
+Fox Crime
+Fox Life
+Fox Movies
+FUEL TV
+Globo
+Globo Now
+Historia
+História
+HOT
+HOT Man
+HOT Taboo
+iesTV
+Igreja Espírito Santo TV
+Kuriakos Cine
+Kuriakos Kids
+Kuriakos Music
+Kuriakos TV
+LocalVisao TV
+LocalVisão TV
+Mana Church Online
+Maná Church Online
+Mana Cirkev Online
+Maná Cirkev Online
+Mana Eglise Online
+Maná Église Online
+Mana Iglesia Online
+Maná Iglesia Online
+Mana Igreja Online
+Maná Igreja Online
+Mana Tserkov' Onlayn
+Maná Tserkov' Onlayn
+Morangos com Acucar
+Morangos com Açúcar
+MTV
+National Geographic
+National Geographic Wild
+News Now
+Nickelodeon
+Nick Jr.
+Norte Litoral TV
+Nos Studios
+Novo Tempo Portugal
+Novum Canal
+NPC Radio e TV
+NPC Rádio e TV
+Odisseia
+Canal Odisseia
+ON FM
+Panda Kids
+Porto Canal
+Radio Clube de Lamego
+Radio Clube TV
+Radio Sines
+Rádio Sines
+Radio Televisao Crista
+Radio Televisão Cristã
+Record News
+Record News Internacional
+RecordTV Europa
+RFPtv
+Rádio do Folclore Português TV
+RTP 1
+RTP 2
+RTP Acores
+RTP Açores
+RTP Africa
+RTP África
+RTP Madeira
+RTPm America
+RTPi América
+RTPm Asia
+RTP Memoria
+RTP Memória
+RTP Mundo
+RTP Internacional
+RTP Noticias
+RTP
+SIC
+SIC Alta Definicao
+SIC Alta Definição
+SIC Caras
+SIC Internacional
+SIC Internacional Africa
+SIC Internacional África
+SIC K
+SIC Mulher
+SIC Noticias
+SIC Notícias
+SIC Novelas
+SIC Radical
+SIC Replay
+Sobrenatural TV
+S+
+Sporting TV
+Sport TV1
+Sport TV2
+Sport TV
+Sport TV4
+Sport TV5
+Sport TV6
+Sport TV7
+Sport TV Africa 1
+Sport TV África 1
+Sport TV+
+Star Channel
+Star Comedy
+Star Crime
+Star Life
+Star Movies
+Syfy
+TLC
+TLN Network
+TV Cancao Nova
+TV Canção Nova
+TVCine Action
+TVCine Edition
+TVCine Emotion
+TVCine Top
+TV Fatima
+TV Fátima
+TVI
+TVI Africa
+TVI África
+TVI Ficcao
+TVI Ficção
+TVI Internacional
+TVI Reality
+TV Mana 1
+TV Maná 1
+TV Mana 2
+TV Maná 2
+TV Mana Brasil
+TV Maná Brasil
+TV Mana English
+TV Maná English
+TV Mana Espanhol
+TV Maná Español
+TV Mana Hindi
+TV Maná Hindi
+TV Mana Russkiy
+TV Maná Russkiy
+TV Verdade
+Unife TV
+Unifé TV
+VinTV
+VITEC Azores TV
+V+ TVI
+Way TV
+WEB TV Paixao FM
+WEB TV Paixão FM
+RTP Notícias
+CNN Brasil
+Euronews PT
+Euronews EN
+Euronews ES
+Euronews IT
+Euronews FR
+Euronews DE
+teleSUR
+teleSUR English
+RT News
+RT America
+RT UK
+RT Español
+RT France
+RT Documentary
+CGTN
+CGTN Español
+CGTN Français
+Al Jazeera English
+France 24 English
+France 24 Español
+France 24 Français
+CNN International
+Reuters TV
+NHK World
+Deutsche Welle Español
+Deutsche Welle Deutsch
+Deutsche Welle Arabic
+TV5 Monde Info
+TVE 24h
+La 1
+La 2
+Gulli
+Trace Urban
+Canal 11 Internacional
+Red Bull TV
+Fashion TV
+Antena 1
+Antena 2
+Antena
+Antena 1 Açores
+Antena 1 Madeira
+RDP Internacional
+RDP África
+Rádio Comercial
+M8
+Rádio Oxigénio
+Rádio Renascença
+TSF
+Venice Classic Radio
+Over 1 cameras in Portuguese beaches
+MU: <https://mupt.com/iptv>
+🔽Downloader: 555677
+🔽Downloader: 55292
+🔽Downloader: 698449
+🔽Downloader: 652491
+🔽Downloader: 417716
+🔽Downloader: 644624
+🔽Downloader: 86897
+🔽Downloader: 4496169
+🔽Downloader: 48278
+Some channels only work with Portuguese IP, you need to use a [VPN](https://mupt.com/vpn) if you live outside Portugal.
+SoC: Amlogic S95Y5, S95A or S95X5 (fast, energy efficient and supports the modern AV1 video codec)
+RAM: 4 GB
+Firmware: [slimBOXtv (ATV version)](https://slimboxtv.ru/)
+Visit the project page at [GitHub](https://github.com/LITUATUI/MUPT).
+You can use the [Issues](https://github.com/LITUATUI/MUPT/issues) section to report bugs or broken links and the [Discussions](https://github.com/LITUATUI/MUPT/discussions) section for suggestions or general conversation.
+On Telegram join the [public group](https://t.me/mupt) to get updates and chat.
+We also have a group on [Signal](https://mupt.com/signal).
+Support this project with the purchase of an already configured [TV Box](https://mupt.com/tvbox) or with a [donation](https://mupt.com/donativo). Your support encourages me to dedicate more time to this project and gives you access to the private Telegram group.
+RTP 1 HD
+RTP 2 HD
+SIC HD
+TVI HD
+SIC Notícias HD
+RTP  HD
+CNN Portugal HD
+V+TVI HD
+Porto Canal HD
+Euronews PT HD
+ARTV HD
+RTP Memória ᴅ
+TVI Reality HD
+Fama TV HD
+24h (ESP) HD
+La 1 (ESP) HD
+La 2 (ESP) HD
+TVGalicia (ESP) HD
+France 24 English HD
+France 24 Français HD
+Das Erste (GER) HD
+Globo (SP, Brasil) HD
+Record (SP, Brasil) HD
+CNN International (US) HD
+Fox Now (US) HD
+Bloomberg TV (US) HD
+BBC News (UK) HD
+SkyNews (UK) HD
+RTP Internacional HD
+RTP Madeira ᴅ
+RTP Açores HD
+RTP África ᴅ
+TVI Internacional HD
+TVI África ᴅ
+Eurosport 1 HD
+Eurosport 2 HD
+RTP Desporto 1 HD (não 24/7)
+RTP Desporto 2 HD (não 24/7)
+InFast TV HD
+Formula 1 Channel (US) HD
+Motorsport.tv (US) HD
+FIFA+ HD
+RedBull TV (US) HD
+Fuel TV (BR) HD
+Motorvision (NZ) HD
+SpeedVision (US) HD
+Top Gear (US) ᴅ/HD
+SIC Alta Definição HD
+SIC Replay HD
+TVI Ficção HD
+Rakuten Documentários HD
+Pluto TV Documentários (BR) HD
+Rakuten Top Movies HD
+MyTimeMovieNetwork (BR) HD
+MovieSphere (BR) HD
+Anime (BR) HD
+Rakuten Família HD
+Comedy Central Pluto TV (US) HD
+TravelXP HD
+5-Minute-Crafts (US) HD
+FailArmy (US) HD
+Love Nature 4K
+Fireplace 4K
+Stingray Naturescape HD
+Gametoon (US) HD
+Ubisoft TV (BR) HD
+Trace Urban HD
+Trace Toca HD
+Trace Brasil HD
+ClubbingTV HD
+VEVO (US) HD
+OnFM HD
+RFM
+Observador
+CMRádio
+Rádio Voz Santo Tirso
+Fama Rádio
+Onda Viva
+MegaHits
+Nova Era
+Rádio Sudoeste
+NoveCinco
+Orbital
+HiperFM
+Linear
+RDP Açores
+RDP Madeira
+Rádio ZigZag
+Oxigénio
+Radar
+Smooth FM
+SuperFM
+Batida.fm
+Cidade FM
+Cidade Hip Hop
+Cidade Hoje
+Tuga FM
+Truckers FM
+Vila Praia de Âncora
+Esposende
+Ofir
+Leça da Palmeira
+Matosinhos
+Porto - Homem do Leme
+Porto - Carneiro
+Praia Canide Norte - Sul
+Espinho
+Esmoriz
+Furadouro
+Praia da Torreira
+Praia da Barra
+Costa Nova
+Praia de Mira
+Praia da Tocha
+Murtinheira
+Figueira da Foz
+Figueira da Foz - Buarcos
+Figueira da Foz - Cabedelo
+Praia Osso da Baleia
+Praia do Pedrógão
+Praia da Vieira
+São Pedro de Moel
+Nazaré - Forte S. Miguel Arcanjo
+Nazaré - Forte S. Miguel Arcanjo Panorâmica
+Nazaré - Forte S. Miguel Arcanjo - Baía
+Nazaré - Praia do Norte
+Nazaré - Praia do Norte panorâmica
+Nazaré - Praia da Vila
+Nazaré - Porto de Abrigo
+Foz do Arelho
+Peniche - Lagide
+Peniche - Supertubos
+Areia Branca
+Praia de Santa Rita
+Santa Cruz
+Santa Cruz - Praia Azul
+Praia da Calada
+São Lourenço
+Ribeira D'Ilhas
+Ericeira
+Matadouro + SkatePark
+Praia dos Pescadores
+Ericeira - Praia do Sul
+Foz do Lizandro
+Praia das Maçãs
+Praia Pequena
+Praia Grande - Norte
+Praia Grande - Sul
+Praia do Guincho - Norte
+Praia do Guincho - Sul
+Praia da Cresmina
+Baía de Cascais
+Praia da Conceição e Duquesa
+Praia das Moitas
+Tamariz
+São João do Estoril
+São Pedro do Estoril
+Praia das Avencas
+Parede
+Carcavelos
+Carcavelos - Calhau
+Praia da Torre
+Santo Amaro
+Paço de Arcos
+Caxias
+Costa de Caparica - S. João
+Costa de Caparica - CDS Norte
+Costa de Caparica - CDS Sul
+Costa de Caparica - Praia Nova
+Costa de Caparica - Riviera
+Costa de Caparica - Cabana do Pescador
+Fonte da Telha
+Lagoa de Albufeira
+Praia do Meco
+Praia das Bicas
+Praia Sesimbra
+Portinho da Arrábida
+Albarquel
+Troia
+Comporta
+Praia do Carvalhal
+Lagoa de Santo André
+S. Torpes
+Vila Nova de Milfontes - Franquia
+Vila Nova de Milfontes - Farol
+Vila Nova de Milfontes - Furnas Mar
+Almograve
+Zambujeira do Mar
+Odeceixe
+Monte Clérigo
+Arrifana
+Praia do Amado
+Praia da Luz
+Meia Praia
+Alvor
+Alvor Nascente
+Praia da Rocha
+Ferragudo - Praia Grande
+Carvoeiro
+Senhora da Rocha e Praia Nova
+Armação de Pêra
+Praia da Galé
+Praia do Peneco
+Vilamoura
+Faro
+Alagoa - Altura
+Praia Verde - Castro Marim
+Madeira - Ponta Pequena - Paul
+Madeira - Jardim do Mar
+Madeira - Porto Santo
+Praia das Rocas
+Ria de Aveiro - Murtosa
+Ferreira do Zêzere - Cable Park
+Ferreira do Zêzere - Lago Azul
+Ferreira do Zêzere - Dornes
+Lisboa - Cais do Sodré
+Lisboa - Belém
+Farol do Bugio Norte
+Farol do Bugio Sul

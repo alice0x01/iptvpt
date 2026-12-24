@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 scan_state.json
 scan_state.json.tmp
+scan_state_rtsp.json
+scan_state_rtsp.json.tmp
+scan_state_rtmp.json
+scan_state_rtmp.json.tmp
