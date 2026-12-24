@@ -1,10 +1,13 @@
 #EXTM3U
-# Canais ONLINE nesta execucao da varredura (HTTP 200 + HLS valido)
+# Canais descobertos (lista cumulativa; nunca remove canais)
 # Servidor: http://50.7.120.34:8080
+
 #EXTINF:-1,AXN Black
 http://50.7.120.34:8080/AXN_BLACK/index.m3u8
 #EXTINF:-1,Canal 11
 http://50.7.120.34:8080/CANAL_11/index.m3u8
+#EXTINF:-1,Discovery
+http://50.7.120.34:8080/DISCOVERY/index.m3u8
 #EXTINF:-1,Panda Biggs
 http://50.7.120.34:8080/PANDA_BIGGS/index.m3u8
 #EXTINF:-1,Porto Canal

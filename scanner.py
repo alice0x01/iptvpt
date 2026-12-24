@@ -8,6 +8,8 @@ Caracteristicas:
   - Concorrencia adaptativa: aumenta se o servidor responder depressa,
     reduz se houver lentidao/timeouts (evita throttle do servidor)
   - Validacao rigorosa: HTTP 200 + corpo com cabecalho HLS `#EXTM3U`
+  - Lista cumulativa: canais_online.txt so cresce (nunca remove canais);
+    junta os canais ja existentes em canais_online.txt/iptv.m3u com os novos
   - Estado persistente (JSON): canais conhecidos e os que ja estiveram
     online sao testados sempre; os restantes (404 estaveis) sao testados
     por rotacao (ex.: --rotate 6 -> 1/6 por execucao, ciclo completo/dia)
@@ -19,6 +21,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import sys
 import time
 from collections import Counter
@@ -237,6 +240,24 @@ def load_names(files):
     return names
 
 
+M3U_ID_RE = re.compile(r"/([A-Za-z0-9_.+-]+)/index\.m3u8")
+
+
+def load_m3u_names(path):
+    names = set()
+    if path and os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    s = line.strip()
+                    if not s or s.startswith("#"):
+                        continue
+                    names.update(M3U_ID_RE.findall(s))
+        except OSError:
+            pass
+    return names
+
+
 def load_state(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -309,6 +330,9 @@ async def async_main(args):
     base = args.base.rstrip("/")
 
     known = load_names([args.known_file]) if args.known_file else set()
+    # Lista cumulativa: tudo o que ja foi descoberto (canais_online.txt + iptv.m3u)
+    discovered_prev = load_names([args.out]) | load_m3u_names(args.m3u)
+    known |= discovered_prev
     all_names = load_names(args.wordlists) | known
 
     state = load_state(args.state)
@@ -384,11 +408,13 @@ async def async_main(args):
         print(f"==> Onda {wave}/{args.waves}: a re-testar {len(suspicious)} nomes suspeitos", flush=True)
         conc = await run_pass(suspicious, http, conc, args, result_map, f"onda {wave}")
 
-    # Guardar resultados
+    # Guardar resultados: canais_online.txt e cumulativo (nunca remove canais)
     now = int(time.time())
-    online = sorted(n for n, r in result_map.items() if r.ok)
+    online_now = sorted(n for n, r in result_map.items() if r.ok)
+    novos = sorted(set(online_now) - discovered_prev)
+    cumulative = sorted(discovered_prev | set(online_now))
     with open(args.out, "w", encoding="utf-8") as f:
-        for n in online:
+        for n in cumulative:
             f.write(n + "\n")
 
     with open(args.results, "w", encoding="utf-8") as f:
@@ -412,9 +438,16 @@ async def async_main(args):
 
     codes = Counter(r.code for r in result_map.values())
     print()
-    print(f"==> Canais online unicos: {len(online)}")
-    for n in online:
+    print(f"==> Online agora: {len(online_now)} canais")
+    for n in online_now:
         print(f"  {n}")
+    if novos:
+        print(f"==> NOVOS canais descobertos ({len(novos)}):")
+        for n in novos:
+            print(f"  [NOVO] {n}")
+    else:
+        print("==> Nenhum canal novo descoberto nesta execucao.")
+    print(f"==> Lista cumulativa {args.out}: {len(cumulative)} canais (nunca remove canais)")
     print("==> Codigos HTTP:")
     for code, cnt in codes.most_common():
         print(f"  {cnt:6d}  {code}")
@@ -427,6 +460,7 @@ def main():
     p.add_argument("--base", default=os.environ.get("IPTV_BASE", "http://50.7.120.34:8080"))
     p.add_argument("--wordlists", nargs="+", default=DEFAULT_WORDLISTS)
     p.add_argument("--known-file", default="canais_encontrados_v2.txt")
+    p.add_argument("--m3u", default="iptv.m3u", help="playlist principal (canais ja descobertos)")
     p.add_argument("--state", default="scan_state.json")
     p.add_argument("--out", default="canais_online.txt")
     p.add_argument("--results", default="resultados_ci_bruto.txt")

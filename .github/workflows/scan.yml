@@ -61,8 +61,8 @@ jobs:
           path: scan_state.json
           key: scan-state-${{ github.run_id }}
 
-      - name: Gerar playlist online (iptv_online.m3u)
-        run: python3 gerar_m3u_online.py
+      - name: Atualizar listas (cumulativo, so adiciona canais)
+        run: python3 atualizar_listas.py
 
       - name: Upload artefactos (resultados)
         if: always()
@@ -72,6 +72,7 @@ jobs:
           path: |
             canais_online.txt
             iptv_online.m3u
+            iptv.m3u
             resultados_ci_bruto.txt
             scan_state.json
           if-no-files-found: ignore
@@ -81,10 +82,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add canais_online.txt iptv_online.m3u
+          git add canais_online.txt iptv_online.m3u iptv.m3u
           if git diff --cached --quiet; then
-            echo "Sem alteracoes nos canais online."
+            echo "Sem alteracoes nos canais."
           else
-            git commit -m "ci: atualiza canais online ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            if ! git diff --cached --diff-filter=D --quiet; then
+              echo "ERRO: remocao de canais detectada; commit abortado (a lista nunca pode encolher)." >&2
+              exit 1
+            fi
+            git commit -m "ci: atualiza canais online (so adicoes) ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git push
           fi

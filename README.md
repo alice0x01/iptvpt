@@ -3,7 +3,11 @@
 Lista IPTV em formato M3U com os canais de TV encontrados no servidor Flussonic
 `http://50.7.120.34:8080` (streams HLS em `http://50.7.120.34:8080/NOME/index.m3u8`).
 
-## Canais descobertos (14)
+## Canais descobertos (15)
+
+> **Regra da lista:** é **cumulativa** — a varredura serve para descobrir canais novos e
+> **nunca remove** canais. Se um canal falhar num teste (404/timeout) continua na lista e
+> volta a ser testado nas execuções seguintes.
 
 ### Válidos / estáveis
 
@@ -30,12 +34,12 @@ Lista IPTV em formato M3U com os canais de TV encontrados no servidor Flussonic
 | Panda Biggs | `PANDA_BIGGS` | http://50.7.120.34:8080/PANDA_BIGGS/index.m3u8 |
 | Porto Canal | `PORTO_CANAL` | http://50.7.120.34:8080/PORTO_CANAL/index.m3u8 |
 
-A lista completa está em [`iptv.m3u`](iptv.m3u) (todos os 14 canais) e em
+A lista completa está em [`iptv.m3u`](iptv.m3u) (todos os 15 canais) e em
 [`canais_encontrados_v2.txt`](canais_encontrados_v2.txt).
 
-> Nota: o servidor pode demorar ~10 s a responder quando está sob carga; os scripts
-> usam `--max-time 25 --connect-timeout 10` para não classificar como `000` (timeout)
-> canais que apenas estão lentos.
+> Nota: o servidor pode demorar ~10 s a responder quando está sob carga; o `scanner.py`
+> usa concorrência adaptativa e `--timeout 25` (e os scripts bash `--max-time 25`) para não
+> classificar como `000` (timeout) canais que apenas estão lentos.
 
 ## Como usar a playlist
 
@@ -57,14 +61,16 @@ O repositório tem workflows que fazem a varredura e atualizam os resultados aut
   Usa o `scanner.py` (assíncrono, HTTP keep-alive, concorrência adaptativa, validação
   `HTTP 200` + `#EXTM3U`). Cada execução testa sempre os canais conhecidos e os que já
   estiveram online, os nomes novos, e **1/6 dos restantes** por rotação (ciclo completo em 24 h),
-  para não sobrecarregar o servidor. O estado guarda-se em cache do Actions. Gera
-  `iptv_online.m3u` com `gerar_m3u_online.py`, publica os resultados como artefacto
-  (`canais_online.txt`, `iptv_online.m3u`, `resultados_ci_bruto.txt`, `scan_state.json`,
-  retenção 30 dias) e faz commit + push automático de `canais_online.txt` e `iptv_online.m3u`
-  quando há alterações.
+  para não sobrecarregar o servidor. O estado guarda-se em cache do Actions. O
+  `canais_online.txt` é **cumulativo** (só cresce) e o `atualizar_listas.py` regenera o
+  `iptv_online.m3u` com todos os descobertos e **acrescenta ao `iptv.m3u` principal** os
+  canais novos (com `#EXTINF` e URL), preservando todas as linhas existentes. Publica os
+  resultados como artefacto (`canais_online.txt`, `iptv_online.m3u`, `iptv.m3u`,
+  `resultados_ci_bruto.txt`, `scan_state.json`, retenção 30 dias) e faz commit + push
+  automático (só adições; o workflow falha se detetar remoção de linhas) quando há alterações.
 - **`.github/workflows/deep-scan.yml`** — varredura profunda **manual** (`workflow_dispatch`,
   `waves=4`, `concurrency=80`, `delay=10s`), testa **todos** os nomes (`--full --rotate 0`) e
-  repete os suspeitos em cada onda; artefactos com retenção de 90 dias.
+  repete os suspeitos em cada onda; artefactos com retenção de 90 dias. Também só acrescenta.
 
 ## Scripts e ferramentas
 
@@ -77,7 +83,8 @@ O repositório tem workflows que fazem a varredura e atualizam os resultados aut
 | `ci_scan.sh` | Varredura bash usada pelo CI antigo (une wordlists, valida `200` + corpo `> 50` bytes). |
 | `retest_intermitentes.sh` | Re-testa nomes que deram `000` (timeout/falha de ligação) com várias tentativas (`nomes tries timeout conc`). |
 | `gerar_wordlist.py` | Gera variantes de nomes a partir de uma lista (`gerar_wordlist.py [IN] [OUT]`). |
-| `gerar_m3u_online.py` | Gera `iptv_online.m3u` a partir de `canais_online.txt`. |
+| `atualizar_listas.py` | Gera `iptv_online.m3u` cumulativo e acrescenta canais novos ao `iptv.m3u` principal (nunca remove/edita entradas existentes). |
+| `gerar_m3u_online.py` | Alias de compatibilidade que chama `atualizar_listas.py`. |
 
 Exemplo de execução manual do scanner:
 
